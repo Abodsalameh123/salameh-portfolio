@@ -1,0 +1,112 @@
+/* ==========================================================================
+   themes.css: design tokens (colours, fonts, spacing) for LIGHT and DARK mode.
+   Change a colour here and the whole site updates.
+   ========================================================================== */
+
+:root {
+  /* ----- Fixed tokens (same in both themes) ----- */
+  --nav-h: 68px;
+  --gutter: 20px;
+  --container: 1180px;
+  --section-space: clamp(64px, 9vw, 112px);
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --font-sans: 'Inter', 'IBM Plex Sans Arabic', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Space Grotesk', 'Inter', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  /* ----- LIGHT theme (default) ----- */
+  color-scheme: light;
+  --bg: #ffffff;
+  --bg-soft: #f4f7fc;
+  --surface: #ffffff;
+  --surface-2: #eef3fb;
+  --glass: rgba(255, 255, 255, 0.78);
+
+  --text: #151c2b; /* dark charcoal */
+  --text-muted: #566175; /* neutral gray */
+  --text-faint: #7b8598;
+
+  --border: rgba(21, 28, 43, 0.1);
+  --border-strong: rgba(21, 28, 43, 0.18);
+
+  --accent: #2b6bff; /* electric blue */
+  --accent-2: #38a8ff;
+  --accent-strong: #1f55e0; /* for text links (better contrast on white) */
+  --accent-soft: rgba(43, 107, 255, 0.1);
+  --gradient-accent: linear-gradient(135deg, #2b6bff 0%, #3a9bff 100%);
+
+  --shadow-sm: 0 1px 2px rgba(21, 28, 43, 0.06), 0 2px 10px rgba(21, 28, 43, 0.04);
+  --shadow-md: 0 10px 30px rgba(21, 28, 43, 0.09);
+  --shadow-lg: 0 28px 60px rgba(31, 85, 224, 0.18);
+
+  --success: #0f8a4a;
+  --success-soft: rgba(15, 138, 74, 0.12);
+  --danger: #d03a3a;
+  --warning: #9a6400;
+  --warning-soft: rgba(212, 142, 0, 0.14);
+
+  --grid-line: rgba(43, 107, 255, 0.07);
+  --blob-opacity: 0.34;
+
+  --terminal-bg: #0b1122;
+  --terminal-text: #d4e0ff;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #070b17; /* deep navy / near-black */
+  --bg-soft: #0a1020;
+  --surface: #0f1730;
+  --surface-2: #141e3b;
+  --glass: rgba(10, 16, 32, 0.72);
+
+  --text: #e8eefc;
+  --text-muted: #9aa8c7;
+  --text-faint: #7384a8;
+
+  --border: rgba(148, 170, 220, 0.14);
+  --border-strong: rgba(148, 170, 220, 0.26);
+
+  --accent: #4d8dff;
+  --accent-2: #5cc0ff;
+  --accent-strong: #7aa9ff;
+  --accent-soft: rgba(77, 141, 255, 0.15);
+  --gradient-accent: linear-gradient(135deg, #3b79ff 0%, #4aa9ff 100%);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4), 0 2px 10px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 12px 34px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 30px 70px rgba(0, 0, 0, 0.55);
+
+  --success: #4ade80;
+  --success-soft: rgba(74, 222, 128, 0.14);
+  --danger: #ff7b7b;
+  --warning: #f5c05a;
+  --warning-soft: rgba(245, 192, 90, 0.14);
+
+  --grid-line: rgba(122, 169, 255, 0.06);
+  --blob-opacity: 0.28;
+
+  --terminal-bg: #060a16;
+  --terminal-text: #d4e0ff;
+}
+
+/* Arabic uses a dedicated Arabic font for the whole interface. */
+[dir='rtl'] {
+  --font-sans: 'IBM Plex Sans Arabic', 'Inter', system-ui, sans-serif;
+  --font-display: 'IBM Plex Sans Arabic', 'Space Grotesk', system-ui, sans-serif;
+}
+
+/* Smooth colour change when the theme is switched (class added briefly by js/theme.js). */
+html.theme-transition,
+html.theme-transition *,
+html.theme-transition *::before,
+html.theme-transition *::after {
+  transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease, fill 0.35s ease !important;
+}

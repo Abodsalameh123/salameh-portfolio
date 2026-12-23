@@ -1,0 +1,237 @@
+/* ==========================================================================
+   responsive.css: enhancements for larger screens (mobile-first).
+   Breakpoints: 480 / 640 / 900 / 1100 / 1280
+   ========================================================================== */
+
+@media (max-width: 639px) {
+  .site-footer .footer-inner {
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .footer-copyright {
+    order: 3;
+    width: 100%;
+  }
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
+  .skill-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .skill-group {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 479px) {
+  .stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .stat {
+    display: block;
+    padding: 14px 8px;
+    text-align: center;
+  }
+}
+
+@media (max-width: 399px) {
+  .skill-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 480px) {
+  .hero-actions .btn {
+    flex: 0 0 auto;
+  }
+  .prompt-user {
+    display: inline;
+  }
+  .terminal-output {
+    font-size: 0.88rem;
+  }
+}
+
+@media (min-width: 640px) {
+  :root {
+    --gutter: 28px;
+  }
+  .brand-name {
+    display: inline;
+    font-size: 1.02rem;
+  }
+  .about-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .fact-list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .fact {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .project-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .cert-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .filter-bar {
+    flex-wrap: wrap;
+    margin-inline: 0;
+    padding-inline: 0;
+    overflow: visible;
+  }
+  .education-meta {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .modal-content {
+    padding: 32px 36px 36px;
+  }
+  .screenshot-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .footer-inner {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .toast {
+    inset-inline: 0;
+  }
+}
+
+@media (min-width: 900px) {
+  .hero-inner {
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 40px;
+  }
+  .hero-visual {
+    width: min(100%, 500px);
+    margin-inline-end: 0;
+  }
+  .scroll-indicator {
+    display: block;
+  }
+  .about-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 56px;
+    align-items: start;
+  }
+  .skills-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .education-card {
+    grid-template-columns: auto 1fr;
+    gap: 28px;
+    padding: 36px;
+  }
+  .contact-grid {
+    grid-template-columns: 1fr 1.05fr;
+    gap: 40px;
+    align-items: start;
+  }
+  .contact-form {
+    padding: 32px;
+  }
+  .modal {
+    margin-block: auto;
+    padding-inline: 24px;
+  }
+}
+
+/* Full desktop navigation */
+@media (min-width: 1100px) {
+  .nav-panel {
+    position: static;
+    flex-direction: row;
+    align-items: center;
+    gap: 18px;
+    max-height: none;
+    padding: 0;
+    overflow: visible;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: none;
+  }
+  .nav-toggle {
+    display: none;
+  }
+  .nav-links {
+    flex-direction: row;
+    gap: 2px;
+  }
+  .nav-links a {
+    padding: 8px 12px;
+    font-size: 0.9rem;
+    background: none !important;
+  }
+  .nav-links a.is-active {
+    color: var(--accent-strong);
+  }
+  .nav-indicator {
+    position: absolute;
+    inset-block-end: -4px;
+    left: 0; /* physical "left" on purpose: js/navigation.js positions it with translateX */
+    display: block;
+    width: 0;
+    height: 3px;
+    border-radius: 3px;
+    background: var(--gradient-accent);
+  }
+  .hero-visual {
+    width: min(100%, 540px);
+  }
+  .skills-grid {
+    gap: 24px;
+  }
+  .project-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .cert-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Large screens */
+@media (min-width: 1280px) {
+  :root {
+    --gutter: 32px;
+  }
+  .nav-links a {
+    padding-inline: 14px;
+    font-size: 0.94rem;
+  }
+}
+
+/* Short landscape phones: keep the intro robot from overflowing */
+@media (max-height: 520px) {
+  .intro-robot {
+    height: 36dvh;
+  }
+}
+
+/* Touch devices: bigger tap targets and no hover-only effects */
+@media (hover: none) {
+  .project-card:hover .project-media img {
+    transform: none;
+  }
+}
+
+@media print {
+  .site-header,
+  .intro,
+  .back-to-top,
+  .toast,
+  .companion,
+  .marquee,
+  .scroll-progress {
+    display: none !important;
+  }
+}

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Page not found | Abdulrahman Salameh</title>
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#ffffff" />
+
+    <!-- IMPORTANT: GitHub Pages serves this file for unknown URLs at any depth,
+         so every path here is ABSOLUTE-from-the-site-root via <base>, set by the script below. -->
+    <script>
+      (function () {
+        try {
+          var html = document.documentElement;
+          html.classList.add('js');
+          var theme = localStorage.getItem('portfolio:theme');
+          if (!theme) theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          html.dataset.theme = theme;
+          var lang = localStorage.getItem('portfolio:lang') === 'ar' ? 'ar' : 'en';
+          html.lang = lang;
+          html.dir = lang === 'ar' ? 'rtl' : 'ltr';
+        } catch (e) {}
+      })();
+    </script>
+    <!-- On GitHub Pages project sites (user.github.io/portfolio/) the site root is the first path segment. -->
+    <script>
+      (function () {
+        var isProjectSite = /\.github\.io$/.test(location.hostname) && location.pathname.split('/')[1];
+        var base = document.createElement('base');
+        base.href = isProjectSite ? '/' + location.pathname.split('/')[1] + '/' : '/';
+        document.head.prepend(base);
+      })();
+    </script>
+
+    <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/themes.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+        }
+      }
+    </script>
+    <script type="module" src="js/notfound.js"></script>
+  </head>
+  <body>
+    <main class="notfound">
+      <div class="hero-bg" aria-hidden="true">
+        <span class="blob blob-1"></span>
+        <span class="blob blob-2"></span>
+        <span class="grid-pattern"></span>
+      </div>
+
+      <div class="notfound-controls">
+        <button type="button" class="lang-toggle" data-lang-toggle aria-label="Switch language to Arabic">
+          <span data-lang-option="en">EN</span><span class="lang-sep" aria-hidden="true">/</span><span data-lang-option="ar">AR</span>
+        </button>
+        <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-label="Switch to dark mode">
+          <i data-icon="sun" class="icon-sun"></i><i data-icon="moon" class="icon-moon"></i>
+        </button>
+      </div>
+
+      <div class="notfound-inner">
+        <div class="robot-stage notfound-robot" id="notfound-robot" role="img" aria-label="Friendly 3D robot"></div>
+        <p class="notfound-code" aria-hidden="true">404</p>
+        <h1 data-i18n="notFound.title">Oops! This page seems to be lost in space.</h1>
+        <p data-i18n="notFound.text">The page you're looking for doesn't exist or may have moved.</p>
+        <a class="btn btn-primary" href="./" data-transition>
+          <i data-icon="arrow-right" class="icon-flip"></i><span data-i18n="notFound.back">Back to Home</span>
+        </a>
+      </div>
+    </main>
+  </body>
+</html>

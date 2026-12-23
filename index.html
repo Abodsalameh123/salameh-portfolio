@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+
+  <!-- SEO -->
+  <title>Abdulrahman Salameh | Full Stack Developer</title>
+  <meta name="description"
+    content="Portfolio of Abdulrahman Salameh, a Computer Science student and aspiring Full Stack Developer from Jordan. Explore projects, skills and contact details." />
+  <meta name="author" content="Abdulrahman Salameh" />
+  <meta name="theme-color" content="#ffffff" />
+
+  <!-- Open Graph / social previews.
+         TODO after deploying: replace the og:image and og:url values with your real absolute URLs,
+         for example https://abodsalameh123.github.io/portfolio/assets/images/profile.jpg -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Abdulrahman Salameh | Full Stack Developer" />
+  <meta property="og:description"
+    content="Computer Science student and aspiring Full Stack Developer. Explore my projects, skills and contact details." />
+  <meta property="og:image" content="https://YOUR-USERNAME.github.io/portfolio/assets/images/profile.jpg" />
+  <meta property="og:url" content="https://YOUR-USERNAME.github.io/portfolio/" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml" />
+
+  <!-- Runs immediately (before the page paints) so there is no flash of the wrong theme,
+         wrong language, or the intro screen. Storage keys match js/data/site.js. -->
+  <script>
+    (function () {
+      try {
+        var html = document.documentElement;
+        html.classList.add('js');
+        // Safety net: hero text becomes visible even if the scripts fail to start
+        setTimeout(function () { html.classList.add('hero-ready'); }, 8000);
+        var theme = localStorage.getItem('portfolio:theme');
+        if (!theme) theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        html.dataset.theme = theme;
+        var lang = localStorage.getItem('portfolio:lang') === 'ar' ? 'ar' : 'en';
+        html.lang = lang;
+        html.dir = lang === 'ar' ? 'rtl' : 'ltr';
+        var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var replayIntro = new URLSearchParams(window.location.search).get('intro') === '1';
+        if ((!sessionStorage.getItem('portfolio:introSeen') || replayIntro) && !reduced) html.classList.add('intro-active');
+      } catch (error) {
+        /* storage blocked: the defaults above are fine */
+      }
+    })();
+  </script>
+
+  <!-- Fonts: Inter + Space Grotesk (English), IBM Plex Sans Arabic (Arabic), JetBrains Mono (terminal) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/themes.css" />
+  <link rel="stylesheet" href="css/style.css?v=20261215e" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <link rel="stylesheet" href="css/cinema.css?v=20261215b" />
+  <link rel="stylesheet" href="css/experience.css" />
+  <link rel="stylesheet" href="css/gallery.css" />
+
+  <!-- Three.js is loaded from a CDN. "three" and "three/addons/" are the import names used in js/robot.js -->
+  <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+        }
+      }
+    </script>
+  <!-- Local copies of GSAP, ScrollTrigger and Lenis (no CDN needed). They load before main.js. -->
+  <script defer src="assets/vendor/gsap.min.js"></script>
+  <script defer src="assets/vendor/ScrollTrigger.min.js"></script>
+  <script defer src="assets/vendor/lenis.min.js"></script>
+  <script type="module" src="js/main.js"></script>
+</head>
+
+<body>
+  <noscript>
+    <p class="noscript">
+      This portfolio needs JavaScript. You can still reach me at
+      <a href="mailto:mobhams938@gmail.com">mobhams938@gmail.com</a>.
+    </p>
+  </noscript>
+
+  <a class="skip-link" href="#main" data-i18n="nav.skip">Skip to content</a>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
+
+  <!-- ===================== INTRO ===================== -->
+  <div class="intro" id="intro" role="region" data-i18n-aria-label="intro.label" aria-label="Welcome animation">
+    <span class="intro-panel intro-panel-top" aria-hidden="true"></span>
+    <span class="intro-panel intro-panel-bottom" aria-hidden="true"></span>
+    <button type="button" class="btn btn-ghost btn-sm intro-skip" id="intro-skip" data-i18n="intro.skip">Skip
+      intro</button>
+    <div class="intro-inner">
+      <div class="intro-wordmark" aria-label="SALAMEH">
+        <span class="brand-logo" aria-label="SALAMEH">SALAMEH</span>
+      </div>
+      <div class="robot-stage intro-robot" id="intro-robot" role="img" data-i18n-aria-label="hero.robotLabel"
+        aria-label="Interactive 3D robot"></div>
+      <h2 class="intro-title" data-i18n="intro.hello">Hello, I'm Abdulrahman.</h2>
+      <p class="intro-status" data-i18n="intro.loading">Loading portfolio…</p>
+    </div>
+    <div class="intro-footer">
+      <div class="intro-progress" id="intro-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100"
+        aria-valuenow="0" data-i18n-aria-label="intro.loading" aria-label="Loading portfolio">
+        <span id="intro-progress-bar"></span>
+      </div>
+      <p class="intro-percent" aria-hidden="true"><span id="intro-percent">0</span><sup>%</sup></p>
+    </div>
+  </div>
+
+  <!-- ===================== NAVBAR ===================== -->
+  <header class="site-header" id="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="#home" data-i18n-aria-label="nav.homeLink" aria-label="SALAMEH, back to top">
+        <span class="brand-logo" aria-label="SALAMEH">SALAMEH</span>
+      </a>
+
+      <div class="nav-panel" id="nav-panel" data-lenis-prevent>
+        <nav class="nav-main" data-i18n-aria-label="nav.primary" aria-label="Primary navigation">
+          <ul class="nav-links" id="nav-links">
+            <li data-nav-item="home"><a href="#home" data-nav-link="home" data-i18n="nav.home">Home</a></li>
+            <li data-nav-item="about"><a href="#about" data-nav-link="about" data-i18n="nav.about">About</a></li>
+            <li data-nav-item="skills"><a href="#skills" data-nav-link="skills" data-i18n="nav.skills">Skills</a></li>
+            <li data-nav-item="experience"><a href="#experience" data-nav-link="experience"
+                data-i18n="nav.experience">Experience</a></li>
+            <li data-nav-item="projects"><a href="#projects" data-nav-link="projects"
+                data-i18n="nav.projects">Projects</a></li>
+            <li data-nav-item="certificates"><a href="#certificates" data-nav-link="certificates"
+                data-i18n="nav.certificates">Certificates</a></li>
+            <li data-nav-item="contact"><a href="#contact" data-nav-link="contact" data-i18n="nav.contact">Contact</a>
+            </li>
+          </ul>
+          <span class="nav-indicator" aria-hidden="true"></span>
+        </nav>
+        <a class="btn btn-primary btn-sm nav-cv" data-cv-link href="#contact">
+          <i data-icon="download"></i><span data-i18n="nav.cv">CV</span>
+        </a>
+      </div>
+
+      <div class="nav-actions">
+        <button type="button" class="lang-toggle" data-lang-toggle data-i18n-aria-label="nav.switchLang"
+          data-i18n-title="nav.switchLang" aria-label="Switch language to Arabic">
+          <span data-lang-option="en">EN</span><span class="lang-sep" aria-hidden="true">/</span><span
+            data-lang-option="ar">AR</span>
+        </button>
+        <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-label="Switch to dark mode">
+          <i data-icon="sun" class="icon-sun"></i><i data-icon="moon" class="icon-moon"></i>
+        </button>
+        <button type="button" class="icon-btn nav-toggle" id="nav-toggle" aria-controls="nav-panel"
+          aria-expanded="false" aria-label="Open menu">
+          <i data-icon="menu" class="icon-open"></i><i data-icon="x" class="icon-close"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- ===================== HERO ===================== -->
+    <section id="home" class="hero" aria-labelledby="hero-title">
+      <div class="hero-bg" aria-hidden="true">
+        <span class="blob blob-1" data-parallax="0.22"></span>
+        <span class="blob blob-2" data-parallax="-0.12"></span>
+        <span class="grid-pattern" data-parallax="0.06"></span>
+        <span class="aurora"></span>
+        <span class="rays"></span>
+        <span class="spot" id="hero-spot"></span>
+      </div>
+
+      <div class="container hero-inner">
+        <div class="hero-copy" data-parallax="0.06">
+          <p class="availability hero-stagger" id="availability" style="--i: 0">
+            <span class="pulse-dot" aria-hidden="true"></span><span data-i18n="hero.available">Available for work</span>
+          </p>
+          <p class="eyebrow hero-stagger" style="--i: 1" data-i18n="hero.label">HELLO, I'M</p>
+          <h1 class="hero-name" id="hero-title" data-split="hero" data-site="name">Abdulrahman Salameh</h1>
+          <p class="hero-role hero-stagger" style="--i: 3" id="hero-role" data-i18n-aria-label="hero.title"
+            aria-label="Full Stack Developer"><span class="typed" aria-hidden="true">Full Stack Developer</span><span
+              class="caret" aria-hidden="true"></span></p>
+
+          <p class="hero-desc hero-stagger" style="--i: 4" data-i18n="hero.desc">
+            I'm a Computer Science student passionate about building modern web applications and creating digital
+            experiences that combine clean design with powerful functionality.
+          </p>
+
+          <div class="hero-actions hero-stagger" style="--i: 5">
+            <a class="btn btn-primary" href="#projects" data-cursor-key="cursor.explore"><span
+                data-i18n="hero.viewProjects">View My Projects</span><i data-icon="arrow-right"
+                class="icon-flip"></i></a>
+            <a class="btn btn-outline" data-cv-link href="#contact"><i data-icon="download"></i><span
+                data-i18n="hero.downloadCv">Download CV</span></a>
+            <a class="btn btn-ghost" href="#contact"><i data-icon="mail"></i><span data-i18n="hero.contact">Contact
+                Me</span></a>
+          </div>
+
+          <ul class="social-list hero-stagger" style="--i: 6" data-i18n-aria-label="hero.social"
+            aria-label="Social links">
+            <li><a class="social-link" data-site-link="github" target="_blank" rel="noopener noreferrer"
+                data-i18n-aria-label="social.github" aria-label="GitHub profile"><i data-icon="github"></i></a></li>
+            <li><a class="social-link" data-site-link="linkedin" target="_blank" rel="noopener noreferrer"
+                data-i18n-aria-label="social.linkedin" aria-label="LinkedIn profile"><i data-icon="linkedin"></i></a>
+            </li>
+            <li><a class="social-link" data-site-link="email" data-i18n-aria-label="social.email"
+                aria-label="Send an email"><i data-icon="mail"></i></a></li>
+            <li><a class="social-link" data-site-link="whatsapp" target="_blank" rel="noopener noreferrer"
+                data-i18n-aria-label="social.whatsapp" aria-label="Chat on WhatsApp"><i data-icon="whatsapp"></i></a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="hero-visual hero-stagger hero-stagger-side" style="--i: 2">
+          <div class="photo-frame" data-parallax="-0.05">
+            <!-- Your photo: assets/images/profile.jpg (replace the file, keep the name) -->
+            <img src="assets/images/profile.jpg" width="800" height="1000" alt="Portrait of Abdulrahman Salameh"
+              data-i18n-alt="hero.photoAlt" fetchpriority="high" decoding="async" />
+          </div>
+          <div class="robot-stage hero-robot" id="hero-robot" data-parallax="0.1" role="img"
+            data-i18n-aria-label="hero.robotLabel" aria-label="Interactive 3D robot"></div>
+        </div>
+      </div>
+
+      <a class="scroll-indicator" href="#about" data-i18n-aria-label="hero.scroll" aria-label="Scroll down to About">
+        <span class="scroll-mouse" aria-hidden="true"><span></span></span>
+      </a>
+    </section>
+
+    <!-- Decorative strip of technologies; it speeds up and reverses with your scrolling (js/animations.js) -->
+    <div class="marquee" aria-hidden="true" dir="ltr">
+      <div class="marquee-track" id="marquee-track"></div>
+    </div>
+
+    <!-- Kinetic typography: outlined and filled text that slides sideways while you scroll -->
+    <div class="bands" aria-hidden="true" dir="ltr">
+      <div class="band band-outline" data-band="forward" data-band-key="bands.one" data-band-sep=" — ">
+        <div class="band-track"><span>FULL STACK DEVELOPER &mdash; COMPUTER SCIENCE &mdash; JORDAN &mdash; FULL STACK
+            DEVELOPER &mdash; COMPUTER SCIENCE &mdash; JORDAN &mdash; FULL STACK DEVELOPER &mdash; COMPUTER SCIENCE
+            &mdash; JORDAN &mdash;</span></div>
+      </div>
+      <div class="band band-fill" data-band="reverse" data-band-key="bands.two" data-band-sep=" • ">
+        <div class="band-track"><span>CLEAN CODE &bull; MODERN WEB &bull; DATABASES &bull; PROBLEM SOLVING &bull; CLEAN
+            CODE &bull; MODERN WEB &bull; DATABASES &bull; PROBLEM SOLVING &bull; CLEAN CODE &bull; MODERN WEB &bull;
+            DATABASES &bull; PROBLEM SOLVING &bull;</span></div>
+      </div>
+    </div>
+
+    <!-- ===================== ABOUT ===================== -->
+    <section id="about" class="section" aria-labelledby="about-title">
+      <div class="container about-grid">
+        <div class="about-copy">
+          <div class="section-header reveal">
+            <p class="eyebrow" data-i18n="about.eyebrow">About me</p>
+            <h2 class="section-title" id="about-title" data-i18n="about.title">Building thoughtful web experiences</h2>
+          </div>
+          <p class="lead reveal" data-scrub-words data-site="summary"></p>
+          <p class="reveal" data-i18n="about.p2"></p>
+          <p class="reveal" data-i18n="about.p3"></p>
+
+        </div>
+
+        <div class="about-cards">
+          <article class="feature-card card reveal" data-tilt>
+            <span class="feature-icon"><i data-icon="layout"></i></span>
+            <h3 data-i18n="about.cards.frontend.title">Frontend development</h3>
+            <p data-i18n="about.cards.frontend.text"></p>
+          </article>
+          <article class="feature-card card reveal" data-tilt style="--reveal-delay: 80ms">
+            <span class="feature-icon"><i data-icon="database"></i></span>
+            <h3 data-i18n="about.cards.backend.title">Backend &amp; databases</h3>
+            <p data-i18n="about.cards.backend.text"></p>
+          </article>
+          <article class="feature-card card reveal" data-tilt style="--reveal-delay: 160ms">
+            <span class="feature-icon"><i data-icon="sparkles"></i></span>
+            <h3 data-i18n="about.cards.problem.title">Problem solving</h3>
+            <p data-i18n="about.cards.problem.text"></p>
+          </article>
+          <article class="feature-card card reveal" data-tilt style="--reveal-delay: 240ms">
+            <span class="feature-icon"><i data-icon="graduation-cap"></i></span>
+            <h3 data-i18n="about.cards.learning.title">Continuous learning</h3>
+            <p data-i18n="about.cards.learning.text"></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SKILLS ===================== -->
+    <section id="skills" class="section section-alt" aria-labelledby="skills-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="eyebrow" data-i18n="skills.eyebrow">Skills</p>
+          <h2 class="section-title" id="skills-title" data-i18n="skills.title">Technologies I work with</h2>
+          <p class="section-subtitle" data-i18n="skills.subtitle"></p>
+        </div>
+        <div class="skills-grid" id="skills-grid"></div>
+      </div>
+    </section>
+
+    <!-- ===================== EXPERIENCE ===================== -->
+    <section id="experience" class="section section-alt" aria-labelledby="experience-title" hidden>
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="eyebrow" data-i18n="experience.eyebrow">Experience</p>
+          <h2 class="section-title" id="experience-title" data-i18n="experience.title">Experience &amp; activities</h2>
+          <p class="section-subtitle" data-i18n="experience.subtitle"></p>
+        </div>
+        <div class="xp">
+          <div class="xp-hud" id="xp-hud" aria-hidden="true">
+            <span class="xp-hud-label" data-i18n="experience.now">Now viewing</span>
+            <span class="xp-hud-number">01 / 01</span>
+            <span class="xp-hud-title"></span>
+          </div>
+          <ol class="xp-list" id="experience-list" data-i18n-aria-label="experience.label"
+            aria-label="Experience timeline">
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PROJECTS ===================== -->
+    <section id="projects" class="section" aria-labelledby="projects-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="eyebrow" data-i18n="projects.eyebrow">Projects</p>
+          <h2 class="section-title" id="projects-title" data-i18n="projects.title">Selected projects</h2>
+          <p class="section-subtitle" data-i18n="projects.subtitle"></p>
+        </div>
+        <div class="filter-bar reveal" id="project-filters" role="group" data-i18n-aria-label="projects.filtersLabel"
+          aria-label="Filter projects by category"></div>
+        <div class="project-grid" id="project-grid"></div>
+        <p class="empty-state" id="project-empty" data-i18n="projects.empty" hidden></p>
+      </div>
+    </section>
+
+    <!-- ===================== CERTIFICATES (hidden automatically when empty) ===================== -->
+    <section id="certificates" class="section" aria-labelledby="certificates-title" hidden>
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="eyebrow" data-i18n="certificates.eyebrow">Certificates</p>
+          <h2 class="section-title" id="certificates-title" data-i18n="certificates.title">Certificates &amp; courses
+          </h2>
+          <p class="section-subtitle" data-i18n="certificates.subtitle"></p>
+        </div>
+        <div class="cert-grid" id="certificate-list"></div>
+      </div>
+    </section>
+
+    <!-- ===================== CONTACT ===================== -->
+    <section id="contact" class="section section-dark" aria-labelledby="contact-title">
+      <span class="contact-wipe" aria-hidden="true"></span>
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="eyebrow" data-i18n="contact.eyebrow">Contact</p>
+          <h2 class="section-title" id="contact-title" data-i18n="contact.title">Let's work together</h2>
+          <p class="section-subtitle" data-i18n="contact.subtitle"></p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-info reveal">
+            <ul class="contact-list">
+              <li class="contact-item">
+                <span class="contact-icon"><i data-icon="mail"></i></span>
+                <div class="contact-text">
+                  <span class="contact-label" data-i18n="contact.emailLabel">Email</span>
+                  <a class="contact-value ltr-text" dir="ltr" data-site-link="email" data-site="email"></a>
+                </div>
+                <button type="button" class="icon-btn copy-btn" data-copy="email"
+                  data-i18n-aria-label="contact.copyEmail" data-i18n-title="contact.copyEmail"
+                  aria-label="Copy email"><i data-icon="copy"></i></button>
+              </li>
+              <li class="contact-item">
+                <span class="contact-icon"><i data-icon="phone"></i></span>
+                <div class="contact-text">
+                  <span class="contact-label" data-i18n="contact.phoneLabel">Phone / WhatsApp</span>
+                  <a class="contact-value ltr-text" dir="ltr" data-site-link="phone" data-site="phone"></a>
+                </div>
+                <button type="button" class="icon-btn copy-btn" data-copy="phone"
+                  data-i18n-aria-label="contact.copyPhone" data-i18n-title="contact.copyPhone"
+                  aria-label="Copy phone"><i data-icon="copy"></i></button>
+              </li>
+              <li class="contact-item">
+                <span class="contact-icon"><i data-icon="linkedin"></i></span>
+                <div class="contact-text">
+                  <span class="contact-label" data-i18n="contact.linkedinLabel">LinkedIn</span>
+                  <a class="contact-value ltr-text" dir="ltr" data-site-link="linkedin" target="_blank"
+                    rel="noopener noreferrer">abdelrahman-salameh</a>
+                </div>
+                <a class="icon-btn" data-site-link="linkedin" target="_blank" rel="noopener noreferrer"
+                  data-i18n-aria-label="social.linkedin" aria-label="LinkedIn profile"><i
+                    data-icon="external-link"></i></a>
+              </li>
+              <li class="contact-item">
+                <span class="contact-icon"><i data-icon="github"></i></span>
+                <div class="contact-text">
+                  <span class="contact-label" data-i18n="contact.githubLabel">GitHub</span>
+                  <a class="contact-value ltr-text" dir="ltr" data-site-link="github" target="_blank"
+                    rel="noopener noreferrer">Abodsalameh123</a>
+                </div>
+                <a class="icon-btn" data-site-link="github" target="_blank" rel="noopener noreferrer"
+                  data-i18n-aria-label="social.github" aria-label="GitHub profile"><i data-icon="external-link"></i></a>
+              </li>
+              <li class="contact-item">
+                <span class="contact-icon"><i data-icon="map-pin"></i></span>
+                <div class="contact-text">
+                  <span class="contact-label" data-i18n="contact.locationLabel">Location</span>
+                  <span class="contact-value" data-site="location">Jordan</span>
+                </div>
+              </li>
+            </ul>
+            <div class="contact-actions">
+              <a class="btn btn-primary" data-site-link="email" data-cursor-key="cursor.hi"><i
+                  data-icon="mail"></i><span data-i18n="contact.sendEmail">Email me</span></a>
+              <a class="btn btn-outline" data-site-link="whatsapp" target="_blank" rel="noopener noreferrer"><i
+                  data-icon="whatsapp"></i><span data-i18n="contact.whatsapp">WhatsApp</span></a>
+            </div>
+          </div>
+
+          <form class="contact-form card reveal" id="contact-form" novalidate style="--reveal-delay: 100ms">
+            <h3 data-i18n="contact.form.title">Send me a message</h3>
+
+            <div class="field">
+              <label for="contact-name" data-i18n="contact.form.name">Full name</label>
+              <input id="contact-name" name="name" type="text" autocomplete="name" required minlength="2" maxlength="80"
+                aria-describedby="error-name" />
+              <p class="field-error" id="error-name" hidden></p>
+            </div>
+            <div class="field">
+              <label for="contact-email" data-i18n="contact.form.email">Email</label>
+              <input id="contact-email" name="email" type="email" autocomplete="email" required maxlength="120"
+                dir="ltr" aria-describedby="error-email" />
+              <p class="field-error" id="error-email" hidden></p>
+            </div>
+            <div class="field">
+              <label for="contact-subject" data-i18n="contact.form.subject">Subject</label>
+              <input id="contact-subject" name="subject" type="text" required minlength="3" maxlength="120"
+                aria-describedby="error-subject" />
+              <p class="field-error" id="error-subject" hidden></p>
+            </div>
+            <div class="field">
+              <label for="contact-message" data-i18n="contact.form.message">Message</label>
+              <textarea id="contact-message" name="message" rows="5" required minlength="10" maxlength="2000"
+                aria-describedby="error-message"></textarea>
+              <p class="field-error" id="error-message" hidden></p>
+            </div>
+
+            <!-- Honeypot: invisible to people, tempting to bots. Real visitors never fill it in. -->
+            <div class="hp" aria-hidden="true">
+              <label for="contact-website" data-i18n="contact.form.honeypot">Leave this field empty</label>
+              <input id="contact-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block" id="contact-submit" data-cursor-key="cursor.send">
+              <span class="btn-spinner" aria-hidden="true"></span>
+              <i data-icon="send" class="btn-send-icon"></i>
+              <span id="contact-submit-label" data-i18n="contact.form.send">Send message</span>
+            </button>
+            <div class="form-status" id="form-status" role="status" aria-live="polite" hidden></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="site-footer section-dark">
+    <div class="container footer-inner">
+      <div class="footer-identity">
+        <span class="footer-name" data-site="name">Abdulrahman Salameh</span>
+        <span class="footer-location" data-site="location">Jordan</span>
+      </div>
+      <p class="footer-copyright">
+        &copy; <span id="footer-year"></span> <span data-site="name">Abdulrahman Salameh</span>. <span
+          data-i18n="footer.rights">All rights reserved.</span>
+      </p>
+      <nav class="footer-social" aria-label="Social links">
+        <a data-site-link="github" target="_blank" rel="noopener noreferrer" data-i18n-aria-label="social.github"
+          aria-label="GitHub"><i data-icon="github"></i></a>
+        <a data-site-link="linkedin" target="_blank" rel="noopener noreferrer" data-i18n-aria-label="social.linkedin"
+          aria-label="LinkedIn"><i data-icon="linkedin"></i></a>
+        <a data-site-link="email" data-i18n-aria-label="social.email" aria-label="Email"><i data-icon="mail"></i></a>
+        <a data-site-link="whatsapp" target="_blank" rel="noopener noreferrer" data-i18n-aria-label="social.whatsapp"
+          aria-label="WhatsApp"><i data-icon="whatsapp"></i></a>
+      </nav>
+    </div>
+  </footer>
+
+  <button type="button" class="back-to-top" id="back-to-top" data-i18n-aria-label="footer.backToTop"
+    aria-label="Back to top">
+    <i data-icon="arrow-up"></i>
+  </button>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Project details window (native <dialog>: keyboard friendly, Esc closes it) -->
+  <dialog class="modal" id="project-modal" aria-labelledby="modal-title">
+    <div class="modal-card" data-lenis-prevent>
+      <button type="button" class="icon-btn modal-close" id="modal-close" data-i18n-aria-label="common.close"
+        aria-label="Close"><i data-icon="x"></i></button>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </dialog>
+</body>
+
+</html>

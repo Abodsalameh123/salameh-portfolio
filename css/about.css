@@ -1,0 +1,224 @@
+/* ==========================================================================
+   css/about.css : the About section (orbit, facts, glowing feature cards)
+   Logical properties only: works in Arabic (RTL) and English (LTR).
+   ========================================================================== */
+.about {
+  position: relative;
+  overflow-x: clip;
+}
+.about-glow {
+  position: absolute;
+  z-index: 0;
+  width: 480px;
+  height: 480px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--accent-soft), transparent 68%);
+  filter: blur(30px);
+  pointer-events: none;
+}
+.about-glow-1 { inset-block-start: -80px; inset-inline-end: -160px; }
+.about-glow-2 { inset-block-end: 0; inset-inline-start: -200px; opacity: 0.7; }
+.about > .container { position: relative; z-index: 1; }
+
+.about-top {
+  display: grid;
+  gap: 48px;
+  align-items: center;
+}
+@media (min-width: 960px) {
+  .about-top { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 56px; }
+}
+
+/* ---------- facts ---------- */
+.about-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.about-fact {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--surface) 82%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  transition: transform 0.4s var(--ease), border-color 0.3s, box-shadow 0.4s var(--ease);
+}
+.about-fact:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+  box-shadow: 0 16px 36px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+.fact-ico {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border-radius: 12px;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+}
+.about-fact small {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+html[lang='ar'] .about-fact small { letter-spacing: 0; text-transform: none; font-size: 0.8rem; }
+.about-fact strong { display: block; font-size: 0.98rem; }
+.about-stats { margin-block-start: 22px; }
+
+/* ---------- orbit ---------- */
+.about-visual { display: grid; place-items: center; }
+.orbit {
+  --size: min(100%, 440px);
+  position: relative;
+  width: var(--size);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  perspective: 900px;
+}
+.orbit::before {
+  content: '';
+  position: absolute;
+  inset: 8%;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 28%, transparent), transparent 66%);
+  filter: blur(26px);
+}
+.orbit-core {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 28%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--accent) 50%, var(--border));
+  background: linear-gradient(145deg, color-mix(in srgb, var(--surface) 70%, transparent), var(--accent-soft));
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  color: var(--accent-strong);
+  box-shadow: 0 0 60px color-mix(in srgb, var(--accent) 45%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  animation: core-pulse 3.6s ease-in-out infinite;
+}
+.orbit-core svg { width: 42%; height: 42%; }
+@keyframes core-pulse { 50% { box-shadow: 0 0 90px color-mix(in srgb, var(--accent) 65%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.4); scale: 1.05; } }
+
+/* Registered so the angle itself can be animated: chips travel around the ring and stay upright */
+@property --t {
+  syntax: '<angle>';
+  inherits: true;
+  initial-value: 0deg;
+}
+.orbit { container-type: inline-size; }
+.ring {
+  position: absolute;
+  border-radius: 50%;
+  animation: orbit-turn var(--dur) linear infinite;
+}
+.ring-1 { inset: 28%; --dur: 18s; --rad: 22cqw; }
+.ring-2 { inset: 14%; --dur: 28s; --rad: 36cqw; animation-direction: reverse; }
+.ring-3 { inset: 0; --dur: 40s; --rad: 50cqw; }
+/* the dashed circle is drawn separately and turns slowly */
+.ring::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px dashed color-mix(in srgb, var(--accent) 38%, transparent);
+  border-radius: 50%;
+}
+.ring-2::before { border-style: solid; border-color: color-mix(in srgb, var(--accent) 20%, transparent); }
+@keyframes orbit-turn { to { --t: 360deg; } }
+
+.chip {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  display: block;
+  padding: 7px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  font: 700 0.78rem var(--font-display);
+  font-style: normal;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  color: var(--text);
+  box-shadow: 0 8px 22px color-mix(in srgb, var(--accent) 22%, transparent);
+  /* go to the angle (own start + the ring's turn), move out by the radius, turn back to stay upright */
+  transform: translate(-50%, -50%) rotate(calc(var(--a) + var(--t))) translateY(calc(var(--rad) * -1)) rotate(calc((var(--a) + var(--t)) * -1));
+}
+
+/* ---------- feature cards ---------- */
+.about-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 18px;
+  margin-block-start: 56px;
+}
+.feature-card {
+  position: relative;
+  overflow: hidden;
+  padding: 26px;
+  isolation: isolate;
+}
+.feature-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 0%), color-mix(in srgb, var(--accent) 22%, transparent), transparent 62%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.feature-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 1.5px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, var(--accent), transparent 45%, var(--accent-strong));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+.feature-card:hover::before,
+.feature-card:hover::after { opacity: 1; }
+.feature-no {
+  position: absolute;
+  inset-block-start: 14px;
+  inset-inline-end: 18px;
+  font: 800 2.6rem var(--font-display);
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--accent) 40%, transparent);
+  direction: ltr;
+  transition: -webkit-text-stroke-color 0.4s;
+}
+.feature-card:hover .feature-no { -webkit-text-stroke-color: var(--accent); }
+.feature-icon { transition: transform 0.5s var(--ease), background 0.3s; }
+.feature-card:hover .feature-icon { transform: rotate(-8deg) scale(1.1); background: var(--accent); color: #fff; }
+
+@media (max-width: 520px) {
+  .orbit { --size: min(100%, 340px); }
+  .chip { padding: 5px 10px; font-size: 0.7rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ring, .orbit-core { animation: none !important; }
+}

@@ -1,0 +1,307 @@
+/* ==========================================================================
+   animations.css: keyframes, scroll reveal, and reduced-motion rules.
+   All animation is subtle and can be switched off by the visitor's
+   "reduce motion" setting (see the last block of this file).
+   ========================================================================== */
+
+/* ---------- Scroll reveal ----------
+   Elements with class "reveal" fade up once when they enter the screen.
+   They stay visible if JavaScript is unavailable (the `js` class is added in <head>). */
+.js .reveal:not(.is-visible) {
+  opacity: 0;
+}
+.reveal.is-visible {
+  animation: reveal-up 0.8s var(--ease) var(--reveal-delay, 0ms) backwards;
+}
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    translate: var(--reveal-from, 0 26px);
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* ---------- Page entrance ---------- */
+body {
+  animation: page-in 0.7s var(--ease) both;
+}
+body.page-leave {
+  animation: page-out 0.22s ease-in forwards;
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes page-out {
+  to {
+    opacity: 0;
+  }
+}
+
+/* ---------- Hero ambient motion ---------- */
+.blob-1 {
+  animation: drift 14s ease-in-out infinite alternate;
+}
+.blob-2 {
+  animation: drift 18s ease-in-out infinite alternate-reverse;
+}
+@keyframes drift {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(30px, 24px, 0) scale(1.1);
+  }
+}
+
+.pulse-dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #22c55e;
+  animation: pulse-ring 2s ease-out infinite;
+}
+@keyframes pulse-ring {
+  from {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  to {
+    transform: scale(3);
+    opacity: 0;
+  }
+}
+
+.scroll-mouse span {
+  animation: wheel 1.8s ease-in-out infinite;
+}
+@keyframes wheel {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  70% {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+}
+
+/* Static robot illustration (only shown when WebGL is unavailable) */
+.robot-fallback {
+  animation: bob 4s ease-in-out infinite;
+}
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* ---------- Navigation indicator ---------- */
+.nav-indicator {
+  transition: transform 0.4s var(--ease), width 0.4s var(--ease), opacity 0.3s;
+}
+
+/* ---------- Project filter fade ---------- */
+.project-grid.is-swapping {
+  opacity: 0;
+  transform: translateY(8px);
+}
+.project-grid {
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+/* ---------- Modal ---------- */
+.modal[open] {
+  animation: modal-in 0.32s var(--ease);
+}
+.modal[open]::backdrop {
+  animation: fade-in 0.32s ease;
+}
+.modal.is-closing {
+  animation: modal-out 0.2s ease-in forwards;
+}
+.modal.is-closing::backdrop {
+  animation: fade-out 0.2s ease-in forwards;
+}
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes modal-out {
+  to {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+/* ---------- Contact form spinner ---------- */
+.contact-form.is-loading .btn-spinner {
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- Reduced motion ----------
+   Visitors who ask their device for less motion get a calm, static site. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0s !important;
+  }
+  .js .reveal:not(.is-visible) {
+    opacity: 1;
+  }
+  [data-tilt] {
+    transform: none !important;
+  }
+  .pulse-dot::after,
+  .blob {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   Scroll animation extras
+   ========================================================================== */
+
+:root {
+  --dir: 1; /* flips to -1 in Arabic so slide-in animations come from the right side */
+}
+[dir='rtl'] {
+  --dir: -1;
+}
+
+/* Sections slide in from alternating sides, cards pop in */
+.about-copy .reveal,
+.contact-info.reveal,
+.skill-group.reveal:nth-child(odd) {
+  --reveal-from: calc(var(--dir) * -48px) 0;
+}
+.contact-form.reveal,
+.skill-group.reveal:nth-child(even) {
+  --reveal-from: calc(var(--dir) * 48px) 0;
+}
+.about-cards .reveal.is-visible,
+.education-card.reveal.is-visible,
+.cert-card.reveal.is-visible {
+  animation-name: reveal-pop;
+}
+@keyframes reveal-pop {
+  from {
+    opacity: 0;
+    scale: 0.84;
+    translate: 0 40px;
+    rotate: calc(var(--dir) * -3deg);
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+    translate: 0 0;
+    rotate: 0deg;
+  }
+}
+
+/* Skill chips pop in one after another when their card appears */
+.skill-group.is-visible .skill-card {
+  animation: chip-in 0.7s var(--ease) calc(var(--i, 0) * 90ms + 280ms) backwards;
+}
+@keyframes chip-in {
+  from {
+    opacity: 0;
+    scale: 0.6;
+    translate: 0 18px;
+  }
+}
+
+/* The little line before each eyebrow grows */
+.section-header.is-visible .eyebrow::before {
+  animation: grow-line 0.9s var(--ease) 0.25s backwards;
+  transform-origin: calc(50% - var(--dir) * 50%) 50%;
+}
+@keyframes grow-line {
+  from {
+    scale: 0 1;
+  }
+}
+
+/* Hero entrance */
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    translate: 0 30px;
+    filter: blur(6px);
+  }
+}
+@keyframes hero-in-side {
+  from {
+    opacity: 0;
+    translate: calc(var(--dir) * 70px) 0;
+    scale: 0.94;
+    filter: blur(8px);
+  }
+}
+
+@keyframes nudge {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .hero-stagger {
+    opacity: 1;
+  }
+  [data-parallax] {
+    translate: none;
+  }
+  .companion {
+    display: none;
+  }
+}
