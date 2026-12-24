@@ -297,6 +297,168 @@ export const projects = [
     github: '',
     demo: '',
   },
+  {
+  id: 'restaurant-website-cms',
+  accent: '#e89b45',
+  category: 'fullstack',
+  status: 'completed',
+
+  title: {
+    en: 'Restaurant Website CMS',
+    ar: 'نظام إدارة موقع مطعم'
+  },
+
+  summary: {
+    en: 'A dynamic restaurant website with an admin dashboard for managing menu items, specials, website content, and customer messages.',
+    ar: 'موقع مطعم ديناميكي مع لوحة تحكم لإدارة قائمة الطعام والعروض ومحتوى الموقع ورسائل العملاء.'
+  },
+
+  description: {
+    en: 'A dynamic and responsive restaurant website developed with an integrated Admin Dashboard. The system allows administrators to manage website sections, update the homepage slider, control special offers, manage restaurant menu categories and recipes, and handle customer contact messages. The website includes a homepage with Specials, About Us, Menu, and Contact sections, with all content managed dynamically through the admin panel.',
+
+    ar: 'موقع إلكتروني ديناميكي ومتجاوب للمطاعم، يتضمن لوحة تحكم إدارية متكاملة. يتيح النظام للمدير إدارة أقسام الموقع وتحديث الصور المتحركة والتحكم بالعروض الخاصة وإدارة أقسام قائمة الطعام والأطباق واستقبال رسائل العملاء. يتكون الموقع من الصفحة الرئيسية وقسم العروض ومن نحن وقائمة الطعام والتواصل، مع إمكانية إدارة المحتوى بالكامل من لوحة التحكم.'
+  },
+
+  features: {
+    en: [
+      'Admin Dashboard',
+      'Dynamic Website Content Management',
+      'Automatic Image Slider',
+      'Homepage Management',
+      'Special Offers Management',
+      'About Us Section Management',
+      'Restaurant Menu Management',
+      'Menu Categories Management',
+      'Food Items and Recipes Management',
+      'Food Pricing Management',
+      'Contact Information Management',
+      'Customer Contact Form',
+      'Customer Messages Management',
+      'Dynamic Navigation Menu',
+      'Social Media Links Management',
+      'Responsive Website Design'
+    ],
+
+    ar: [
+      'لوحة تحكم إدارية',
+      'إدارة محتوى الموقع ديناميكياً',
+      'عارض صور تلقائي',
+      'إدارة الصفحة الرئيسية',
+      'إدارة العروض الخاصة',
+      'إدارة قسم من نحن',
+      'إدارة قائمة الطعام',
+      'إدارة أقسام قائمة الطعام',
+      'إدارة الأطباق والوصفات',
+      'إدارة أسعار الطعام',
+      'إدارة معلومات التواصل',
+      'نموذج تواصل العملاء',
+      'إدارة رسائل العملاء',
+      'إدارة قائمة التنقل',
+      'إدارة روابط التواصل الاجتماعي',
+      'تصميم متجاوب'
+    ]
+  },
+
+  technologies: [
+    'PHP',
+    'MySQL',
+    'JavaScript',
+    'HTML5',
+    'CSS3'
+  ],
+
+  image: 'assets/images/projects/r.png',
+
+  screenshots: [
+  ],
+
+  videos: ["assets/videos/projects/R.mp4"],
+
+  github: 'https://github.com/Abodsalameh123/restaurant-website-cms',
+  demo: ''
+  },
+{
+  id: 'restaurant-portal',
+  accent: '#e89b45',
+  category: 'fullstack',
+  status: 'completed',
+
+  title: {
+    en: 'Restaurant Portal',
+    ar: 'بوابة المطعم الإلكترونية'
+  },
+
+  summary: {
+    en: 'A dynamic restaurant platform featuring online table reservations, user authentication, shopping cart, and a comprehensive admin dashboard.',
+    ar: 'منصة مطعم ديناميكية تشمل حجز الطاولات إلكترونياً وتسجيل المستخدمين وسلة التسوق ولوحة تحكم إدارية متكاملة.'
+  },
+
+  description: {
+    en: 'A dynamic and responsive restaurant website with an integrated Admin Dashboard. The platform allows administrators to manage website content, homepage sliders, special offers, restaurant menus, customer reviews, table reservations, users, and orders. Customers can create accounts, browse food items, add recipes to their shopping cart, place orders, and book tables online.',
+
+    ar: 'موقع مطعم ديناميكي ومتجاوب مع لوحة تحكم إدارية متكاملة. تتيح المنصة إدارة محتوى الموقع والصور المتحركة والعروض الخاصة وقوائم الطعام وتقييمات العملاء وحجوزات الطاولات والمستخدمين والطلبات. كما يمكن للعملاء إنشاء حسابات وتصفح الأطباق وإضافتها إلى سلة التسوق وإتمام الطلبات وحجز الطاولات إلكترونياً.'
+  },
+
+  features: {
+    en: [
+      'Admin Dashboard',
+      'Dynamic Website Content Management',
+      'Homepage Image Slider',
+      'Special Offers Management',
+      'Restaurant Menu Management',
+      'Food Items and Pricing Management',
+      'Online Table Booking',
+      'User Registration and Login',
+      'Customer Profile Management',
+      'Shopping Cart',
+      'Online Food Ordering',
+      'Order Management',
+      'Booked Tables Management',
+      'Customer Reviews Management',
+      'Restaurant Location Map',
+      'Responsive Website Design'
+    ],
+
+    ar: [
+      'لوحة تحكم إدارية',
+      'إدارة محتوى الموقع ديناميكياً',
+      'عارض صور متحرك',
+      'إدارة العروض الخاصة',
+      'إدارة قائمة الطعام',
+      'إدارة الأطباق والأسعار',
+      'حجز الطاولات إلكترونياً',
+      'تسجيل المستخدمين وتسجيل الدخول',
+      'إدارة الملف الشخصي',
+      'سلة التسوق',
+      'الطلب الإلكتروني',
+      'إدارة الطلبات',
+      'إدارة حجوزات الطاولات',
+      'إدارة تقييمات العملاء',
+      'خريطة موقع المطعم',
+      'تصميم متجاوب'
+    ]
+  },
+
+  technologies: [
+    'PHP',
+    'MySQL',
+    'JavaScript',
+    'HTML5',
+    'CSS3',
+    'MVC PHP',
+    'OOP',
+  ],
+
+  image: 'assets/images/projects/rb.webp',
+
+  screenshots: ["assets/images/projects/rb1.png","assets/images/projects/rb2.png","assets/images/projects/rb3.png","assets/images/projects/rb4.png"],
+
+  videos: [],
+
+  github: 'https://github.com/Abodsalameh123/restaurant-portal',
+
+  demo: ''
+},
 ];
 
 
