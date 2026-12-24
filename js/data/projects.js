@@ -367,7 +367,7 @@ export const projects = [
     'CSS3'
   ],
 
-  image: 'assets/images/projects/r.png',
+  image: 'assets/images/projects/R.png',
 
   screenshots: [
   ],
